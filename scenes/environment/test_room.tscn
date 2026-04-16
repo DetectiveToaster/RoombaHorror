@@ -1,0 +1,183 @@
+[gd_scene load_steps=21 format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7j2xw"]
+size = Vector3(18, 1, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eb6vr"]
+size = Vector3(18, 1, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5j48"]
+size = Vector3(18, 3, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gqipk"]
+size = Vector3(18, 3, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7v27"]
+size = Vector3(0.8, 3, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_68ojq"]
+size = Vector3(0.8, 3, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6u1d"]
+albedo_color = Color(0.16, 0.16, 0.17, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d4i1t"]
+albedo_color = Color(0.12, 0.125, 0.14, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rho0h"]
+albedo_color = Color(0.2, 0.19, 0.16, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t3s0d"]
+albedo_color = Color(0.17, 0.2, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j0rxr"]
+size = Vector3(1, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rb5do"]
+size = Vector3(1, 0.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ccx3w"]
+size = Vector3(2.4, 0.4, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c2hpk"]
+size = Vector3(2.4, 0.4, 1.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1p8ll"]
+radius = 0.26
+height = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l0fnx"]
+bottom_radius = 0.26
+top_radius = 0.22
+height = 2.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vd3m1"]
+size = Vector3(0.8, 1.0, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjv0b"]
+size = Vector3(0.8, 1.0, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3wshk"]
+size = Vector3(1.6, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5yb2l"]
+size = Vector3(1.6, 0.2, 1.6)
+
+[node name="TestRoom" type="Node3D"]
+
+[node name="RoomLightA" type="OmniLight3D" parent="."]
+position = Vector3(-4.5, 2.1, -2.5)
+light_color = Color(0.82, 0.88, 1, 1)
+light_energy = 0.35
+omni_range = 10.0
+shadow_enabled = true
+
+[node name="RoomLightB" type="OmniLight3D" parent="."]
+position = Vector3(4.3, 2.0, 2.2)
+light_color = Color(1, 0.9, 0.82, 1)
+light_energy = 0.28
+omni_range = 9.5
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_7j2xw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_eb6vr")
+surface_material_override/0 = SubResource("StandardMaterial3D_o6u1d")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, -7.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("BoxShape3D_i5j48")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+mesh = SubResource("BoxMesh_gqipk")
+surface_material_override/0 = SubResource("StandardMaterial3D_d4i1t")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, 7.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("BoxShape3D_i5j48")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
+mesh = SubResource("BoxMesh_gqipk")
+surface_material_override/0 = SubResource("StandardMaterial3D_d4i1t")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+position = Vector3(9.0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("BoxShape3D_g7v27")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+mesh = SubResource("BoxMesh_68ojq")
+surface_material_override/0 = SubResource("StandardMaterial3D_d4i1t")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+position = Vector3(-9.0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("BoxShape3D_g7v27")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+mesh = SubResource("BoxMesh_68ojq")
+surface_material_override/0 = SubResource("StandardMaterial3D_d4i1t")
+
+[node name="PropShortBox" type="StaticBody3D" parent="."]
+position = Vector3(-4, 0.3, -1.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropShortBox"]
+shape = SubResource("BoxShape3D_j0rxr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PropShortBox"]
+mesh = SubResource("BoxMesh_rb5do")
+surface_material_override/0 = SubResource("StandardMaterial3D_rho0h")
+
+[node name="PropWideLow" type="StaticBody3D" parent="."]
+position = Vector3(3.2, 0.2, 2.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropWideLow"]
+shape = SubResource("BoxShape3D_ccx3w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PropWideLow"]
+mesh = SubResource("BoxMesh_c2hpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_t3s0d")
+
+[node name="PropTallNarrow" type="StaticBody3D" parent="."]
+position = Vector3(1.6, 1.1, -3.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropTallNarrow"]
+shape = SubResource("CylinderShape3D_1p8ll")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PropTallNarrow"]
+mesh = SubResource("CylinderMesh_l0fnx")
+surface_material_override/0 = SubResource("StandardMaterial3D_t3s0d")
+
+[node name="PropAmbiguous" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 0.5, 3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropAmbiguous"]
+shape = SubResource("BoxShape3D_vd3m1")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PropAmbiguous"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("BoxShape3D_3wshk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PropAmbiguous"]
+mesh = SubResource("BoxMesh_jjv0b")
+surface_material_override/0 = SubResource("StandardMaterial3D_rho0h")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="PropAmbiguous"]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("BoxMesh_5yb2l")
+surface_material_override/0 = SubResource("StandardMaterial3D_rho0h")

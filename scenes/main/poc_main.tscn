@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d1ilk5jf4to2j"]
+
+[ext_resource type="Script" uid="uid://biqabcnqpdd76" path="res://scripts/main/poc_main.gd" id="1_7uh2l"]
+[ext_resource type="PackedScene" path="res://scenes/environment/test_room.tscn" id="2_v0xq5"]
+[ext_resource type="PackedScene" path="res://scenes/player/roomba_player.tscn" id="3_1pdbw"]
+[ext_resource type="PackedScene" path="res://scenes/actors/presence.tscn" id="4_nxlyl"]
+[ext_resource type="Script" uid="uid://b5bp1v5peadf5" path="res://scripts/systems/scan_system.gd" id="5_5ej71"]
+[ext_resource type="Script" uid="uid://whxw1sm76701" path="res://scripts/systems/classifier.gd" id="6_ft53d"]
+[ext_resource type="Script" uid="uid://b6inlqechke4s" path="res://scripts/systems/noise_model.gd" id="7_fa1bw"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scan_overlay.tscn" id="8_x4m1u"]
+[ext_resource type="Script" path="res://scripts/systems/snapshot_memory.gd" id="9_ct8np"]
+[ext_resource type="Script" uid="uid://cje3ua7xs1tm1" path="res://scripts/systems/audio_handler.gd" id="10_4tj3k"]
+[ext_resource type="AudioStream" uid="uid://dokoij0dgabjd" path="res://assets/audio/freesound_community-mechanical-hum-64405.mp3" id="11_estsc"]
+[ext_resource type="AudioStream" uid="uid://byb7wul3wykl2" path="res://assets/audio/soul_serenity_sounds-ambient-noise-236388.mp3" id="12_ompfd"]
+[ext_resource type="AudioStream" uid="uid://st453w8gfxwf" path="res://assets/audio/u_viypcpsnud-step_1-389275.mp3" id="13_n8pfi"]
+[ext_resource type="AudioStream" uid="uid://blg67sbq66uf8" path="res://assets/audio/freesound_community-thump-105302.mp3" id="15_twvu7"]
+[ext_resource type="AudioStream" uid="uid://ikk4r3c5m1ft" path="res://assets/audio/creatorshome-electric-shock-334777.mp3" id="16_4ga6b"]
+[ext_resource type="Script" path="res://scripts/systems/snapshot_renderer.gd" id="17_n48yf"]
+
+[sub_resource type="Environment" id="Environment_ebs8e"]
+background_mode = 1
+background_color = Color(0.015, 0.016, 0.02, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.2, 0.22, 0.27, 1)
+ambient_light_energy = 0.45
+
+[node name="PocMain" type="Node3D" unique_id=1120111491]
+script = ExtResource("1_7uh2l")
+
+[node name="TestRoom" parent="." unique_id=1298887533 instance=ExtResource("2_v0xq5")]
+
+[node name="Player" parent="." unique_id=1007075731 instance=ExtResource("3_1pdbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 4.8)
+
+[node name="Presence" parent="." unique_id=1625865885 instance=ExtResource("4_nxlyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.2, -3.5)
+
+[node name="Systems" type="Node" parent="." unique_id=554429120]
+
+[node name="ScanSystem" type="Node" parent="Systems" unique_id=1536018022]
+script = ExtResource("5_5ej71")
+
+[node name="Classifier" type="Node" parent="Systems" unique_id=466067799]
+script = ExtResource("6_ft53d")
+
+[node name="NoiseModel" type="Node" parent="Systems" unique_id=793168363]
+script = ExtResource("7_fa1bw")
+
+[node name="SnapshotMemory" type="Node" parent="Systems" unique_id=834699627]
+script = ExtResource("9_ct8np")
+
+[node name="SnapshotRenderer" type="Node3D" parent="Systems"]
+script = ExtResource("17_n48yf")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1909278905]
+
+[node name="ScanOverlay" parent="UI" unique_id=220315896 instance=ExtResource("8_x4m1u")]
+
+[node name="AudioHandler" type="Node" parent="." unique_id=1854529980]
+script = ExtResource("10_4tj3k")
+
+[node name="PlayerHum" type="AudioStreamPlayer" parent="AudioHandler" unique_id=1514067178]
+stream = ExtResource("11_estsc")
+
+[node name="AmbientLoop" type="AudioStreamPlayer" parent="AudioHandler" unique_id=1415842988]
+stream = ExtResource("12_ompfd")
+
+[node name="ThreatLoop" type="AudioStreamPlayer" parent="AudioHandler" unique_id=332976880]
+stream = ExtResource("13_n8pfi")
+
+[node name="ScanTick" type="AudioStreamPlayer" parent="AudioHandler" unique_id=435646403]
+
+[node name="CollisionSFX" type="AudioStreamPlayer" parent="AudioHandler" unique_id=1995450868]
+stream = ExtResource("15_twvu7")
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="AudioHandler" unique_id=841737761]
+stream = ExtResource("16_4ga6b")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1369230759]
+environment = SubResource("Environment_ebs8e")
